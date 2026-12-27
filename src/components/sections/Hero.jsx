@@ -1,5 +1,5 @@
-import portrait from "../assets/portrait.jpg";
-import { resume } from "./links";
+import portrait from "../../assets/portrait.jpg";
+import { resume } from "../../data/links";
 
 function Hero() {
   return (
