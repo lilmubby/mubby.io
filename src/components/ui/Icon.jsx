@@ -1,5 +1,3 @@
-// The site's icons, drawn inline so no icon font has to be downloaded.
-// Line icons are stroked; brand logos are filled (Simple Icons, CC0).
 const line = {
   'arrow-right': 'M5 12h14M13 6l6 6-6 6',
   'arrow-down': 'M12 5v14M6 13l6 6 6-6',

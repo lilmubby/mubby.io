@@ -1,22 +1,22 @@
 import portrait from '../../assets/portrait.jpg'
-import Icon from '../ui/Icon'
+import Button from '../ui/Button'
+import Label from '../ui/Label'
+import Polaroid from '../ui/Polaroid'
+import StatusDot from '../ui/StatusDot'
 import { hero } from '../../data/hero'
 import { resume } from '../../data/links'
 
 function Hero() {
   return (
     <section className="shell flex flex-col pb-14 pt-10 md:min-h-[calc(100svh-4rem)] md:pb-12 md:pt-12">
-      <div className="flex items-center justify-between gap-6 font-mono text-xs uppercase tracking-[0.18em]">
-        <p className="text-accent">
+      <div className="flex items-center justify-between gap-6">
+        <Label tone="accent">
           {hero.name} · {hero.role}
-        </p>
-        <p className="hidden items-center gap-2.5 text-muted sm:flex">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60"></span>
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
-          </span>
+        </Label>
+        <Label className="hidden items-center gap-2.5 sm:flex">
+          <StatusDot />
           {hero.status}
-        </p>
+        </Label>
       </div>
 
       <div className="mt-10 grid gap-10 md:my-auto md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-12 md:py-8">
@@ -37,18 +37,12 @@ function Hero() {
         </h1>
 
         <div className="w-44 md:mr-3 md:w-[min(19rem,30vh)]">
-          <figure className="hero-pin group">
-            <img
-              src={portrait}
-              alt="Illustrated portrait of Mubarak Yahaya"
-              width="683"
-              height="1024"
-              className="aspect-[4/5] w-full rotate-3 rounded-xl border border-line object-cover object-top shadow-2xl shadow-black/30 transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:rotate-0"
-            />
-            <figcaption className="mt-5 text-center font-mono text-[0.65rem] uppercase tracking-[0.18em] text-muted">
-              The cook
-            </figcaption>
-          </figure>
+          <Polaroid
+            src={portrait}
+            alt="Illustrated portrait of Mubarak Yahaya"
+            caption="The cook"
+            className="hero-pin"
+          />
         </div>
       </div>
 
@@ -59,14 +53,12 @@ function Hero() {
         <p className="max-w-xl text-lg leading-relaxed text-muted">{hero.description}</p>
 
         <div className="flex flex-wrap gap-3 md:justify-end">
-          <a href="#work" className="btn-solid">
+          <Button href="#work" icon="arrow-down">
             See my work
-            <Icon name="arrow-down" className="h-3 w-3" />
-          </a>
-          <a href={resume} target="_blank" rel="noreferrer" className="btn-ghost">
+          </Button>
+          <Button href={resume} variant="ghost" icon="external" external>
             Résumé
-            <Icon name="external" className="h-3 w-3" />
-          </a>
+          </Button>
         </div>
       </div>
     </section>

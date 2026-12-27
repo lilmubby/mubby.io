@@ -5,8 +5,6 @@ import Icon from '../ui/Icon'
 function Header() {
   const [open, setOpen] = useState(false)
 
-  // While the full-screen mobile menu is open, keep the page behind it from scrolling,
-  // and close the menu if the window grows to the desktop layout.
   useEffect(() => {
     if (!open) return
 

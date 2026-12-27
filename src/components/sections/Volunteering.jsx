@@ -1,55 +1,37 @@
+import DashList from '../ui/DashList'
+import EntryHeader from '../ui/EntryHeader'
+import Label from '../ui/Label'
+import Section from '../ui/Section'
+import SectionHeading from '../ui/SectionHeading'
 import { volunteering as roles } from '../../data/volunteering'
 
 function Volunteering() {
   return (
-    <section id="volunteering" className="border-t border-line">
-      <div className="shell py-16 md:py-24">
-        <p className="eyebrow">Volunteering</p>
-        <h2 className="section-title mt-4">On the house.</h2>
-        <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-          Work I took on because it mattered, not because it paid.
-        </p>
+    <Section id="volunteering">
+      <SectionHeading eyebrow="Volunteering" title="On the house.">
+        Work I took on because it mattered, not because it paid.
+      </SectionHeading>
 
-        <ul className="mt-12 grid gap-12 md:mt-16 md:grid-cols-2 md:gap-16">
-          {roles.map((role) => (
-            <li key={role.org} className="flex flex-col border-t border-line pt-6">
-              <div className="flex items-baseline justify-between gap-6">
-                <h3 className="font-display text-2xl font-semibold tracking-tight md:text-3xl">
-                  {role.org}
-                </h3>
-                {role.period && (
-                  <p className="shrink-0 font-mono text-xs text-muted">{role.period}</p>
-                )}
-              </div>
-              <p className="mt-2 text-lg text-muted">{role.title}</p>
+      <ul className="mt-12 grid gap-12 md:mt-16 md:grid-cols-2 md:gap-16">
+        {roles.map((role) => (
+          <li key={role.org} className="flex flex-col border-t border-line pt-6">
+            <EntryHeader title={role.org} subtitle={role.title} period={role.period} />
+            <DashList items={role.points} className="mt-6" />
 
-              <ul className="mt-6 space-y-3">
-                {role.points.map((point) => (
-                  <li key={point} className="relative pl-5 leading-relaxed">
-                    <span
-                      className="absolute left-0 top-[0.7em] h-px w-2.5 bg-accent"
-                      aria-hidden="true"
-                    ></span>
-                    {point}
-                  </li>
-                ))}
-              </ul>
-
-              {role.takeaway && (
-                <figure className="mt-auto pt-8">
-                  <figcaption className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
-                    What stuck
-                  </figcaption>
-                  <blockquote className="mt-3 font-display text-xl font-medium leading-snug tracking-tight">
-                    {role.takeaway}
-                  </blockquote>
-                </figure>
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+            {role.takeaway && (
+              <figure className="mt-auto pt-8">
+                <Label as="figcaption" tone="accent">
+                  What stuck
+                </Label>
+                <blockquote className="mt-3 font-display text-xl font-medium leading-snug tracking-tight">
+                  {role.takeaway}
+                </blockquote>
+              </figure>
+            )}
+          </li>
+        ))}
+      </ul>
+    </Section>
   )
 }
 
