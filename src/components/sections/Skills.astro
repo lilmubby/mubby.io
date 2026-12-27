@@ -1,0 +1,42 @@
+---
+import Label from '../ui/Label.astro'
+import Section from '../ui/Section.astro'
+import SectionHeading from '../ui/SectionHeading.astro'
+import { skillGroups as groups } from '../../data/skills'
+---
+
+<Section id="skills">
+  <SectionHeading eyebrow="Skills" title="The tools I reach for." />
+
+  <dl class="mt-12 border-b border-line md:mt-16">
+    {groups.map((group) => (
+      <div class="grid gap-3 border-t border-line py-7 md:grid-cols-[12rem_1fr] md:gap-10 md:py-9">
+        <Label as="dt" class="md:pt-3">
+          {group.title}
+        </Label>
+        <dd class="font-display text-2xl font-medium leading-snug tracking-tight md:text-[2rem] md:leading-snug">
+          {
+            /* One run of text, separated by accent slashes that stay attached to their word. */
+            group.items.map((item, index) => {
+              const last = index === group.items.length - 1
+
+              return (
+                <span>
+                  <span class="whitespace-nowrap">
+                    {item}
+                    {!last && (
+                      <span class="pl-2.5 font-normal text-accent md:pl-3" aria-hidden="true">
+                        /
+                      </span>
+                    )}
+                  </span>
+                  {!last && <span class="sr-only">,</span>}{' '}
+                </span>
+              )
+            })
+          }
+        </dd>
+      </div>
+    ))}
+  </dl>
+</Section>

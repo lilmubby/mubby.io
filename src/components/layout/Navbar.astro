@@ -1,0 +1,30 @@
+---
+import { navLinks } from '../../data/navigation'
+---
+
+<nav
+  id="site-nav"
+  aria-label="Main"
+  class="absolute inset-x-0 top-full hidden h-[calc(100dvh-4rem)] overflow-y-auto bg-paper data-[open]:block md:static md:block md:h-auto md:overflow-visible md:bg-transparent"
+>
+  <ul class="shell flex flex-col py-6 md:w-auto md:flex-row md:items-center md:gap-6 md:p-0 lg:gap-8">
+    {navLinks.map((link) => (
+      <li>
+        <a
+          href={link.href}
+          data-nav-link
+          style={{ '--link-color': link.color }}
+          class="group relative block border-b border-line py-5 font-display text-3xl font-semibold tracking-tight transition-colors duration-200 hover:text-accent md:border-0 md:py-0 md:font-sans md:text-sm md:font-medium md:tracking-normal md:text-muted md:hover:text-ink md:aria-[current=location]:text-ink"
+        >
+          <span class="max-md:group-aria-[current=location]:text-[var(--link-color)]">
+            {link.label}
+          </span>
+          <span
+            class="absolute inset-x-0 -bottom-[23px] hidden h-0.5 origin-left scale-x-0 bg-[var(--link-color)] transition-transform duration-300 ease-out group-aria-[current=location]:scale-x-100 md:block"
+            aria-hidden="true"
+          />
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

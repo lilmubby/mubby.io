@@ -1,0 +1,86 @@
+---
+// import casual from '../../assets/portrait-casual.jpg'
+// import Polaroid from '../ui/Polaroid.astro'
+import Label from '../ui/Label.astro'
+import Ordinal from '../ui/Ordinal.astro'
+import Section from '../ui/Section.astro'
+import SectionHeading from '../ui/SectionHeading.astro'
+import TagList from '../ui/TagList.astro'
+import { interests, layers, paragraphs } from '../../data/about'
+import type { LayerState } from '../../types'
+
+const layerStyles: Record<LayerState, string> = {
+  done: 'border-line bg-surface text-ink',
+  here: 'border-accent bg-accent/10 text-ink',
+  next: 'border-dashed border-line text-muted',
+}
+---
+
+<Section id="about">
+  <div class="flex items-end justify-between gap-8">
+    <SectionHeading eyebrow="About" title={['Always one', 'layer deeper.']} size="lg" />
+
+    {/* Off-duty picture, switched off for now. Restore the two imports above with it.
+      <Polaroid
+        src={casual}
+        alt="Illustration of Mubarak Yahaya, off duty"
+        caption="Off duty"
+        tilt="-rotate-3"
+        ratio="aspect-square"
+        class="hidden w-32 shrink-0 sm:block md:w-40"
+        lazy
+      />
+      */}
+  </div>
+
+  <div class="mt-12 grid gap-14 border-t border-line pt-10 md:mt-16 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:gap-20">
+    <div>
+      <div class="space-y-5 text-lg leading-relaxed text-muted">
+        {paragraphs.map((paragraph) => (
+          <p>
+            {paragraph.map((part) =>
+              typeof part === 'string' ? (
+                part
+              ) : (
+                <span class="font-medium text-ink">{part.strong}</span>
+              ),
+            )}
+          </p>
+        ))}
+      </div>
+
+      <TagList items={interests} class="mt-8" />
+    </div>
+
+    <div>
+      <Label class="flex items-center justify-between">
+        <span>Surface</span>
+        <span aria-hidden="true">↓ depth</span>
+      </Label>
+
+      <ol class="mt-4 space-y-2">
+        {layers.map((layer, index) => (
+          <li
+            style={{ marginLeft: `${index * 4.5}%` }}
+            class={`flex items-center justify-between gap-4 rounded-lg border px-4 py-3 ${layerStyles[layer.state]}`}
+          >
+            <span class="flex items-baseline gap-3">
+              <Ordinal index={index} class="text-muted" />
+              <span class="font-display text-lg font-medium tracking-tight">{layer.name}</span>
+            </span>
+            {layer.state === 'here' && (
+              <Label as="span" tone="accent" size="xs" class="shrink-0">
+                I'm here
+              </Label>
+            )}
+            {layer.state === 'next' && (
+              <Label as="span" tone="inherit" size="xs" class="shrink-0">
+                Next
+              </Label>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</Section>

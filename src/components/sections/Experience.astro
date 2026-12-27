@@ -1,0 +1,47 @@
+---
+import EntryHeader from '../ui/EntryHeader.astro'
+import Label from '../ui/Label.astro'
+import Section from '../ui/Section.astro'
+import SectionHeading from '../ui/SectionHeading.astro'
+import StackLine from '../ui/StackLine.astro'
+import { experience as roles } from '../../data/experience'
+---
+
+<Section id="work" tone="surface">
+  <SectionHeading eyebrow="Experience" title={['What I cooked,', 'and how it tasted.']} />
+
+  <ol class="mt-12 md:mt-16">
+    {roles.map((role) => (
+      <li class="snap-start border-t border-ink py-10 md:py-14">
+        <EntryHeader title={role.company} subtitle={role.title} period={role.period} size="lg" />
+
+        <div class="mt-10">
+          <div class="hidden grid-cols-[5fr_6fr] gap-10 pb-3 md:grid">
+            <Label as="span">Result</Label>
+            <Label as="span">How</Label>
+          </div>
+
+          <ul>
+            {role.points.map((point) => (
+              <li class="grid gap-2 border-t border-line py-5 md:grid-cols-[5fr_6fr] md:gap-10">
+                <p class="text-lg font-medium leading-snug">
+                  {
+                    /* Figures in the sentence are set in the accent colour. */
+                    point.result
+                      .split(/(\d+\+?%?)/)
+                      .map((part, index) =>
+                        index % 2 ? <span class="text-accent">{part}</span> : part,
+                      )
+                  }
+                </p>
+                <p class="leading-relaxed text-muted">{point.how}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <StackLine items={role.stack} class="mt-6" />
+      </li>
+    ))}
+  </ol>
+</Section>

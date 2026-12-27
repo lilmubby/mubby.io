@@ -1,0 +1,11 @@
+---
+// The technologies behind a piece of work, as one quiet monospace line.
+interface Props {
+  items: string[]
+  class?: string
+}
+
+const { items, class: className } = Astro.props
+---
+
+<p class:list={['font-mono text-xs leading-relaxed text-muted', className]}>{items.join(' / ')}</p>

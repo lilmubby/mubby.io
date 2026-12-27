@@ -1,0 +1,21 @@
+---
+// Heading for a dated entry such as a job or volunteer role: name, subtitle and period.
+interface Props {
+  title: string
+  subtitle?: string
+  period?: string
+  size?: 'md' | 'lg'
+}
+
+const sizes = { md: 'text-2xl md:text-3xl', lg: 'text-3xl md:text-4xl' }
+
+const { title, subtitle, period, size = 'md' } = Astro.props
+---
+
+<header class="flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between md:gap-8">
+  <div>
+    <h3 class:list={['font-display font-semibold tracking-tight', sizes[size]]}>{title}</h3>
+    {subtitle && <p class="mt-2 text-lg text-muted">{subtitle}</p>}
+  </div>
+  {period && <p class="shrink-0 font-mono text-xs text-muted">{period}</p>}
+</header>
