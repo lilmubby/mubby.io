@@ -1,0 +1,34 @@
+---
+import Navbar from './Navbar.astro'
+import Icon from '../ui/Icon.astro'
+---
+
+<header class="sticky top-0 z-30 border-b border-line bg-paper/90 backdrop-blur">
+  <div class="shell flex h-16 items-center justify-between">
+    <a href="#top" class="font-mono text-sm font-medium tracking-tight">
+      <span class="text-accent">&lt;</span>mubby.io<span class="text-accent"> /&gt;</span>
+    </a>
+
+    <Navbar />
+
+    <button
+      type="button"
+      id="menu-toggle"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      aria-label="Open menu"
+      class="group -mr-2 grid h-10 w-10 place-items-center text-lg md:hidden"
+    >
+      <Icon name="menu" class="h-5 w-5 group-aria-expanded:hidden" />
+      <Icon name="close" class="hidden h-5 w-5 group-aria-expanded:block" />
+    </button>
+  </div>
+</header>
+
+<script>
+  import { initMenu } from '../../scripts/menu'
+  import { initActiveSection } from '../../scripts/active-section'
+
+  initMenu()
+  initActiveSection()
+</script>

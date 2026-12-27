@@ -1,0 +1,34 @@
+---
+import DashList from '../ui/DashList.astro'
+import EntryHeader from '../ui/EntryHeader.astro'
+import Label from '../ui/Label.astro'
+import Section from '../ui/Section.astro'
+import SectionHeading from '../ui/SectionHeading.astro'
+import { volunteering as roles } from '../../data/volunteering'
+---
+
+<Section id="volunteering">
+  <SectionHeading eyebrow="Volunteering" title="On the house.">
+    Work I took on because it mattered, not because it paid.
+  </SectionHeading>
+
+  <ul class="mt-12 grid gap-12 md:mt-16 md:grid-cols-2 md:gap-16">
+    {roles.map((role) => (
+      <li class="flex flex-col border-t border-line pt-6">
+        <EntryHeader title={role.org} subtitle={role.title} period={role.period} />
+        <DashList items={role.points} class="mt-6" />
+
+        {role.takeaway && (
+          <figure class="mt-auto pt-8">
+            <Label as="figcaption" tone="accent">
+              What stuck
+            </Label>
+            <blockquote class="mt-3 font-display text-xl font-medium leading-snug tracking-tight">
+              {role.takeaway}
+            </blockquote>
+          </figure>
+        )}
+      </li>
+    ))}
+  </ul>
+</Section>

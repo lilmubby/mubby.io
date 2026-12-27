@@ -1,0 +1,13 @@
+---
+// A two-digit position number such as 01, 02, 03.
+interface Props {
+  index: number
+  class?: string
+}
+
+const { index, class: className } = Astro.props
+---
+
+<span class:list={['font-mono text-xs', className]} aria-hidden="true">
+  {String(index + 1).padStart(2, '0')}
+</span>

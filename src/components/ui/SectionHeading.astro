@@ -1,0 +1,33 @@
+---
+// Eyebrow, title and optional intro (the default slot) for a section.
+// Pass `title` as an array to control exactly where the lines break.
+import Label from './Label.astro'
+
+interface Props {
+  eyebrow: string
+  title: string | string[]
+  size?: 'md' | 'lg'
+}
+
+const sizes = {
+  md: 'section-title',
+  lg: 'font-display text-4xl font-semibold leading-[1.02] tracking-tight sm:text-5xl md:text-7xl',
+}
+
+const { eyebrow, title, size = 'md' } = Astro.props
+const lines = Array.isArray(title) ? title : [title]
+---
+
+<div>
+  <Label tone="accent">{eyebrow}</Label>
+  <h2 class:list={['mt-4', sizes[size]]}>
+    {lines.map((line) => (
+      <span class="block">{line}</span>
+    ))}
+  </h2>
+  {Astro.slots.has('default') && (
+    <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">
+      <slot />
+    </p>
+  )}
+</div>

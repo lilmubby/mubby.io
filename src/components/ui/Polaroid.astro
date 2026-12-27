@@ -1,0 +1,46 @@
+---
+// A tilted picture with a caption underneath, like a print pinned to a board.
+// It straightens and lifts on hover. The image is resized and converted at build time.
+import { Image } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
+import Label from './Label.astro'
+
+interface Props {
+  src: ImageMetadata
+  alt: string
+  caption?: string
+  tilt?: string
+  ratio?: string
+  class?: string
+  lazy?: boolean
+}
+
+const {
+  src,
+  alt,
+  caption,
+  tilt = 'rotate-3',
+  ratio = 'aspect-[4/5]',
+  class: className,
+  lazy = false,
+} = Astro.props
+---
+
+<figure class:list={['group', className]}>
+  <Image
+    src={src}
+    alt={alt}
+    width={640}
+    loading={lazy ? 'lazy' : 'eager'}
+    class:list={[
+      ratio,
+      tilt,
+      'w-full rounded-xl border border-line object-cover object-top shadow-2xl shadow-black/30 transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:rotate-0',
+    ]}
+  />
+  {caption && (
+    <Label as="figcaption" size="xs" class="mt-5 text-center">
+      {caption}
+    </Label>
+  )}
+</figure>

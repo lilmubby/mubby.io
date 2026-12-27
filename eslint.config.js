@@ -1,32 +1,23 @@
 import js from '@eslint/js'
 import globals from 'globals'
-import react from 'eslint-plugin-react'
-import reactHooks from 'eslint-plugin-react-hooks'
+import astro from 'eslint-plugin-astro'
+import tseslint from 'typescript-eslint'
 
 export default [
-  { ignores: ['dist'] },
+  { ignores: ['dist', '.astro'] },
   js.configs.recommended,
+  ...tseslint.configs.recommended,
+  ...astro.configs.recommended,
   {
-    files: ['src/**/*.{js,jsx}'],
-    languageOptions: {
-      ecmaVersion: 'latest',
-      sourceType: 'module',
-      globals: globals.browser,
-      parserOptions: { ecmaFeatures: { jsx: true } },
-    },
-    plugins: { react, 'react-hooks': reactHooks },
-    settings: { react: { version: 'detect' } },
-    rules: {
-      ...react.configs.recommended.rules,
-      ...react.configs['jsx-runtime'].rules,
-      ...reactHooks.configs.recommended.rules,
-      // This project has no TypeScript or PropTypes; component props are documented by use.
-      'react/prop-types': 'off',
-      'react/no-unescaped-entities': 'off',
-    },
+    files: ['src/scripts/**/*.ts'],
+    languageOptions: { globals: globals.browser },
   },
   {
-    files: ['*.cjs', '*.config.js'],
+    files: ['*.cjs', '*.config.{js,mjs}'],
     languageOptions: { globals: globals.node },
+  },
+  {
+    files: ['*.cjs'],
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
 ]

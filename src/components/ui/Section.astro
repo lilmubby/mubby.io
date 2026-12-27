@@ -1,0 +1,16 @@
+---
+// A full-width page section: top rule, optional tinted background, centred content.
+interface Props {
+  id?: string
+  tone?: 'paper' | 'surface'
+  class?: string
+}
+
+const { id, tone = 'paper', class: className } = Astro.props
+---
+
+<section id={id} class:list={['border-t border-line', tone === 'surface' && 'bg-surface']}>
+  <div class:list={['shell py-16 md:py-24', className]}>
+    <slot />
+  </div>
+</section>
