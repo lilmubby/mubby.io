@@ -1,30 +1,48 @@
-import { useState } from 'react';
-import NavBar from './Navbar';
-// import avatar from "../assets/avatar.jpg"
-import menu from "../assets/icon-menu.svg"
+import { useEffect, useState } from 'react';
+import Navbar from './Navbar';
 
+function Header() {
+  const [open, setOpen] = useState(false);
 
+  // While the full-screen mobile menu is open, keep the page behind it from scrolling,
+  // and close the menu if the window grows to the desktop layout.
+  useEffect(() => {
+    if (!open) return;
 
-function Header(props) {
-  const [click, setClick] = useState(false);
+    const desktop = window.matchMedia('(min-width: 768px)');
+    const close = () => desktop.matches && setOpen(false);
 
-  function clickHandler() {
-    setClick((prev) => !prev);
-    console.log(click)
-  }
+    document.body.style.overflow = 'hidden';
+    desktop.addEventListener('change', close);
+
+    return () => {
+      document.body.style.overflow = '';
+      desktop.removeEventListener('change', close);
+    };
+  }, [open]);
+
   return (
-    <header className='flex justify-between bg-gray-700 py-2 sticky top-0 z-30 px-10'>
-      <a>
-        {/* <img src={avatar} alt="avatar" /> */}
-        <i className='fa-solid fa-code text-red-500'></i>
-        <span className='font-bold' > Mubby.js </span>
-        <i className='fa-solid fa-code text-blue-700'></i>
-      </a>
-      <NavBar clicked={click} />
-      <button onClick={clickHandler} className='md:hidden' >
-        <img src={menu} alt='menu' className='' />
-      </button>
+    <header className="sticky top-0 z-30 border-b border-line bg-paper/90 backdrop-blur">
+      <div className="shell flex h-16 items-center justify-between">
+        <a href="#top" className="font-mono text-sm font-medium tracking-tight">
+          <span className="text-accent">&lt;</span>mubby.io<span className="text-accent"> /&gt;</span>
+        </a>
+
+        <Navbar open={open} onNavigate={() => setOpen(false)} />
+
+        <button
+          type="button"
+          onClick={() => setOpen((prev) => !prev)}
+          aria-expanded={open}
+          aria-controls="site-nav"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          className="-mr-2 grid h-10 w-10 place-items-center text-lg md:hidden"
+        >
+          <i className={`fa-solid ${open ? 'fa-xmark' : 'fa-bars'}`} aria-hidden="true"></i>
+        </button>
+      </div>
     </header>
   )
 }
+
 export default Header;

@@ -4,12 +4,11 @@ import Footer from './components/Footer'
 import './App.css'
 
 function App() {
-
   return (
-    <div className="bg-white min-h-screen min-w-full relative">
+    <div className="min-h-screen">
       <Header />
       <Main />
-      <Footer /> 
+      <Footer />
     </div>
   )
 }

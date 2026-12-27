@@ -1,15 +1,27 @@
+import Hero from "./Hero";
 import About from "./About";
-import Projects from "./Projects";
+import Experience from "./Experience";
+import Volunteering from "./Volunteering";
 import Skills from "./Skills";
+import Education from "./Education";
+import Projects from "./Projects";
+import Practice from "./Practice";
+import Contact from "./Contact";
 
 function Main() {
-
-  return(
-    <main className="md:grid md:grid-cols-2 " >
+  return (
+    <main id="top">
+      <Hero />
       <About />
+      <Experience />
+      <Volunteering />
       <Skills />
+      <Education />
       <Projects />
+      <Practice />
+      <Contact />
     </main>
   )
 }
+
 export default Main;

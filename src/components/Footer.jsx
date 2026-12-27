@@ -1,11 +1,12 @@
-import Contact from "./Contact"
-function Footer(props) {
+function Footer() {
   return (
-    <footer className="py-2 px-4 md:mt-10 bg-gray-100 md:w-full" >
-      <Contact />
-      <p className="copyright text-center text-base py-1 text-ash md:text-left">
-        All Rights Reserved &copy; 2022
-      </p>
+    <footer className="border-t border-line">
+      <div className="shell flex flex-col gap-2 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p>&copy; {new Date().getFullYear()} Mubarak Yahaya</p>
+        <a href="#top" className="font-mono text-xs transition-colors duration-200 hover:text-ink">
+          Back to top ↑
+        </a>
+      </div>
     </footer>
   )
 }
