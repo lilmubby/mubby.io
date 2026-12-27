@@ -1,15 +1,13 @@
-import Header from './components/Header'
-import Main from './components/Main'
-import Footer from './components/Footer'
-import './App.css'
+import Header from './components/layout/Header'
+import Main from './components/layout/Main'
+import Footer from './components/layout/Footer'
 
 function App() {
-
   return (
-    <div className="bg-white min-h-screen min-w-full relative">
+    <div className="min-h-screen">
       <Header />
       <Main />
-      <Footer /> 
+      <Footer />
     </div>
   )
 }

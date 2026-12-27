@@ -1,3 +1,152 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --paper: 244 241 234;
+  --surface: 252 250 246;
+  --ink: 20 20 19;
+  --muted: 92 90 84;
+  --line: 214 209 198;
+  --accent: 196 48 28;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: 17 17 16;
+    --surface: 26 26 24;
+    --ink: 240 237 230;
+    --muted: 163 159 150;
+    --line: 52 51 47;
+    --accent: 255 112 87;
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+    scroll-snap-type: y proximity;
+  }
+
+  main > section {
+    scroll-snap-align: start;
+  }
+
+  /* The last section is shorter than the screen, so snapping to its top
+     would pull the page back up and hide the footer. Rest on the page end instead. */
+  main > section:last-child {
+    scroll-snap-align: none;
+  }
+
+  footer {
+    scroll-snap-align: end;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.25);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-6xl px-5 md:px-10;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-accent;
+  }
+
+  .section-title {
+    @apply font-display text-3xl font-semibold leading-tight tracking-tight md:text-5xl;
+  }
+
+  .chip {
+    @apply rounded-full border border-line px-3 py-1 font-mono text-xs text-muted;
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold transition-colors duration-200;
+  }
+
+  .btn-solid {
+    @apply btn border-ink bg-ink text-paper hover:border-accent hover:bg-accent;
+  }
+
+  .btn-ghost {
+    @apply btn border-line text-ink hover:border-ink;
+  }
+
+  .link {
+    @apply underline decoration-line decoration-2 underline-offset-[6px] transition-colors duration-200 hover:decoration-accent;
+  }
+}
+
+/* Hero entrance */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+}
+
+@keyframes pin {
+  from {
+    opacity: 0;
+    transform: translateY(-1.5rem) rotate(-6deg) scale(0.94);
+  }
+}
+
+@keyframes shout {
+  0% {
+    opacity: 0;
+    transform: translateY(0.25em) scale(0.6);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-0.06em) scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-pin {
+  animation: pin 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.45s both;
+}
+
+.hero-shout {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: shout 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
