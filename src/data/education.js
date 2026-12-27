@@ -10,4 +10,4 @@ export const schools = [
     school: 'University of Ilorin, Kwara, Nigeria',
     period: '2022',
   },
-];
+]

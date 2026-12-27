@@ -1,4 +1,4 @@
-import { schools } from "../../data/education";
+import { schools } from '../../data/education'
 
 function Education() {
   return (
@@ -21,7 +21,9 @@ function Education() {
                 )}
                 {item.period}
               </p>
-              <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight">{item.award}</h3>
+              <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight">
+                {item.award}
+              </h3>
               <p className="mt-1 text-muted">{item.school}</p>
               {item.note && <p className="mt-4 max-w-xl leading-relaxed">{item.note}</p>}
             </li>
@@ -32,4 +34,4 @@ function Education() {
   )
 }
 
-export default Education;
+export default Education

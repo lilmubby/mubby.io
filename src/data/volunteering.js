@@ -20,4 +20,4 @@ export const volunteering = [
       'Reviewed code and fixed bugs with the team.',
     ],
   },
-];
+]

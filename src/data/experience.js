@@ -6,15 +6,18 @@ export const experience = [
     stack: ['Laravel', 'React', 'TypeScript', 'Microsoft Graph', 'OpenRouter'],
     points: [
       {
-        result: 'Eliminated a defect that duplicated employee leave days once per approval role held.',
+        result:
+          'Eliminated a defect that duplicated employee leave days once per approval role held.',
         how: 'Re-architected the company-wide leave approval engine into a three-stage Supervisor, Head of Department and Human Resources workflow with role-aware deduplication.',
       },
       {
-        result: 'Cut time-to-first-token for AI-generated timelog summaries from a full-generation wait to near-instant.',
+        result:
+          'Cut time-to-first-token for AI-generated timelog summaries from a full-generation wait to near-instant.',
         how: 'Built a Laravel streamed-response pipeline over the OpenRouter API with cache locking and mid-stream error recovery, deployed with zero downtime.',
       },
       {
-        result: 'Unblocked the production rollout of meeting attendance tracking by cutting the Microsoft Graph tenant permissions it needs from 4 scopes to 1.',
+        result:
+          'Unblocked the production rollout of meeting attendance tracking by cutting the Microsoft Graph tenant permissions it needs from 4 scopes to 1.',
         how: 'Designed a facts-only ingestion pipeline with user-side client tagging.',
       },
     ],
@@ -43,7 +46,15 @@ export const experience = [
     company: 'SABIROAD Logistics International',
     title: 'Software Engineer',
     period: 'Jun 2023 — May 2025',
-    stack: ['React', 'TypeScript', 'Next.js', 'GraphQL', 'Apollo Client', 'Spring Boot', 'Ant Design'],
+    stack: [
+      'React',
+      'TypeScript',
+      'Next.js',
+      'GraphQL',
+      'Apollo Client',
+      'Spring Boot',
+      'Ant Design',
+    ],
     points: [
       {
         result: 'Improved server response performance by 50%.',
@@ -67,4 +78,4 @@ export const experience = [
       },
     ],
   },
-];
+]

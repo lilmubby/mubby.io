@@ -1,12 +1,11 @@
-import casual from "../../assets/portrait-casual.jpg";
-import { interests, layers } from "../../data/about";
-
+// import casual from '../../assets/portrait-casual.jpg' // restore with the figure below
+import { interests, layers, paragraphs } from '../../data/about'
 
 const layerStyles = {
   done: 'border-line bg-surface text-ink',
   here: 'border-accent bg-accent/10 text-ink',
   next: 'border-dashed border-line text-muted',
-};
+}
 
 function About() {
   return (
@@ -39,35 +38,26 @@ function About() {
         <div className="mt-12 grid gap-14 border-t border-line pt-10 md:mt-16 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:gap-20">
           <div>
             <div className="space-y-5 text-lg leading-relaxed text-muted">
-              <p>
-                I like problems. Not the quick fix, the actual problem. I keep
-                asking why{' '}
-                <span className="font-medium text-ink">until I reach the root</span>,
-                because that's usually where the simple answer is hiding.
-              </p>
-              <p>
-                The same habit has pulled me down the stack. I started at the
-                surface with markup and styles, moved to the API behind the
-                interface, then to the service behind that. Whatever I'm building,
-                I want to understand it down to the lowest part.
-              </p>
-              <p>
-                What comes back up should be simple. My test is to hand it to
-                someone who has never thought about how software works. If they
-                can use it without asking, it's done.{' '}
-                <span className="font-medium text-ink">Simple is harder than clever</span>,
-                and worth it.
-              </p>
-              <p>
-                The next layer down is systems: operating systems, distributed
-                systems, the cloud. I don't just want to build on them. I want to
-                help build them.
-              </p>
+              {paragraphs.map((paragraph, index) => (
+                <p key={index}>
+                  {paragraph.map((part, partIndex) =>
+                    typeof part === 'string' ? (
+                      part
+                    ) : (
+                      <span key={partIndex} className="font-medium text-ink">
+                        {part.strong}
+                      </span>
+                    ),
+                  )}
+                </p>
+              ))}
             </div>
 
             <ul className="mt-8 flex flex-wrap gap-2">
               {interests.map((item) => (
-                <li key={item} className="chip">{item}</li>
+                <li key={item} className="chip">
+                  {item}
+                </li>
               ))}
             </ul>
           </div>
@@ -86,8 +76,12 @@ function About() {
                   className={`flex items-center justify-between gap-4 rounded-lg border px-4 py-3 ${layerStyles[layer.state]}`}
                 >
                   <span className="flex items-baseline gap-3">
-                    <span className="font-mono text-xs text-muted">{String(index + 1).padStart(2, '0')}</span>
-                    <span className="font-display text-lg font-medium tracking-tight">{layer.name}</span>
+                    <span className="font-mono text-xs text-muted">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span className="font-display text-lg font-medium tracking-tight">
+                      {layer.name}
+                    </span>
                   </span>
                   {layer.state === 'here' && (
                     <span className="shrink-0 font-mono text-[0.65rem] uppercase tracking-[0.18em] text-accent">
@@ -95,7 +89,9 @@ function About() {
                     </span>
                   )}
                   {layer.state === 'next' && (
-                    <span className="shrink-0 font-mono text-[0.65rem] uppercase tracking-[0.18em]">Next</span>
+                    <span className="shrink-0 font-mono text-[0.65rem] uppercase tracking-[0.18em]">
+                      Next
+                    </span>
                   )}
                 </li>
               ))}
@@ -107,4 +103,4 @@ function About() {
   )
 }
 
-export default About;
+export default About

@@ -1,14 +1,16 @@
-import { experience as roles } from "../../data/experience";
+import { experience as roles } from '../../data/experience'
 
 // Pull the figures out of a sentence so they can be set in the accent colour.
 function withFigures(text) {
   return text.split(/(\d+\+?%?)/).map((part, index) =>
     index % 2 ? (
-      <span key={index} className="text-accent">{part}</span>
+      <span key={index} className="text-accent">
+        {part}
+      </span>
     ) : (
       part
-    )
-  );
+    ),
+  )
 }
 
 function Experience() {
@@ -46,7 +48,9 @@ function Experience() {
                       key={point.result}
                       className="grid gap-2 border-t border-line py-5 md:grid-cols-[5fr_6fr] md:gap-10"
                     >
-                      <p className="text-lg font-medium leading-snug">{withFigures(point.result)}</p>
+                      <p className="text-lg font-medium leading-snug">
+                        {withFigures(point.result)}
+                      </p>
                       <p className="leading-relaxed text-muted">{point.how}</p>
                     </li>
                   ))}
@@ -64,4 +68,4 @@ function Experience() {
   )
 }
 
-export default Experience;
+export default Experience

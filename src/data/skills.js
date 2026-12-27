@@ -5,7 +5,17 @@ export const skillGroups = [
   },
   {
     title: 'Frontend & mobile',
-    items: ['HTML', 'CSS', 'React.js', 'Next.js', 'Angular', 'React Native', 'Kotlin', 'Tailwind CSS', 'SCSS'],
+    items: [
+      'HTML',
+      'CSS',
+      'React.js',
+      'Next.js',
+      'Angular',
+      'React Native',
+      'Kotlin',
+      'Tailwind CSS',
+      'SCSS',
+    ],
   },
   {
     title: 'Backend & data',
@@ -15,4 +25,4 @@ export const skillGroups = [
     title: 'Tools',
     items: ['Git', 'GitHub', 'Bitbucket', 'Postman'],
   },
-];
+]

@@ -1,5 +1,5 @@
-import ArrowLink from "../ui/ArrowLink";
-import { projects } from "../../data/projects";
+import ArrowLink from '../ui/ArrowLink'
+import { projects } from '../../data/projects'
 
 function Projects() {
   return (
@@ -11,8 +11,8 @@ function Projects() {
           <span className="block">I cooked them anyway.</span>
         </h2>
         <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-          The kitchen stays open after work. I walk in with a question, and
-          these are what was on the plate when I walked out.
+          The kitchen stays open after work. I walk in with a question, and these are what was on
+          the plate when I walked out.
         </p>
 
         <ol className="mt-12 border-b border-ink md:mt-16">
@@ -55,6 +55,6 @@ function Projects() {
       </div>
     </section>
   )
-};
+}
 
-export default Projects;
+export default Projects

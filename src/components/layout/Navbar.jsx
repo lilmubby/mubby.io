@@ -1,8 +1,8 @@
-import useActiveSection from '../../hooks/useActiveSection';
-import { navLinks as links } from '../../data/navigation';
+import useActiveSection from '../../hooks/useActiveSection'
+import { navLinks as links } from '../../data/navigation'
 
 function Navbar({ open, onNavigate }) {
-  const active = useActiveSection();
+  const active = useActiveSection()
 
   return (
     <nav
@@ -13,7 +13,7 @@ function Navbar({ open, onNavigate }) {
     >
       <ul className="shell flex flex-col py-6 md:w-auto md:flex-row md:items-center md:gap-6 md:p-0 lg:gap-8">
         {links.map((link) => {
-          const isActive = active === link.href.slice(1);
+          const isActive = active === link.href.slice(1)
 
           return (
             <li key={link.href}>
@@ -26,7 +26,9 @@ function Navbar({ open, onNavigate }) {
                 md:border-0 md:py-0 md:font-sans md:text-sm md:font-medium md:tracking-normal md:hover:text-ink
                 ${isActive ? 'md:text-ink' : 'md:text-muted'}`}
               >
-                <span className={isActive ? 'max-md:text-[var(--link-color)]' : undefined}>{link.label}</span>
+                <span className={isActive ? 'max-md:text-[var(--link-color)]' : undefined}>
+                  {link.label}
+                </span>
                 <span
                   className={`absolute inset-x-0 -bottom-[23px] hidden h-0.5 origin-left transition-transform duration-300 ease-out md:block
                   ${isActive ? 'scale-x-100' : 'scale-x-0'}`}
@@ -35,11 +37,11 @@ function Navbar({ open, onNavigate }) {
                 ></span>
               </a>
             </li>
-          );
+          )
         })}
       </ul>
     </nav>
   )
 }
 
-export default Navbar;
+export default Navbar

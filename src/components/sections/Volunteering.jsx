@@ -1,4 +1,4 @@
-import { volunteering as roles } from "../../data/volunteering";
+import { volunteering as roles } from '../../data/volunteering'
 
 function Volunteering() {
   return (
@@ -14,7 +14,9 @@ function Volunteering() {
           {roles.map((role) => (
             <li key={role.org} className="flex flex-col border-t border-line pt-6">
               <div className="flex items-baseline justify-between gap-6">
-                <h3 className="font-display text-2xl font-semibold tracking-tight md:text-3xl">{role.org}</h3>
+                <h3 className="font-display text-2xl font-semibold tracking-tight md:text-3xl">
+                  {role.org}
+                </h3>
                 {role.period && (
                   <p className="shrink-0 font-mono text-xs text-muted">{role.period}</p>
                 )}
@@ -24,7 +26,10 @@ function Volunteering() {
               <ul className="mt-6 space-y-3">
                 {role.points.map((point) => (
                   <li key={point} className="relative pl-5 leading-relaxed">
-                    <span className="absolute left-0 top-[0.7em] h-px w-2.5 bg-accent" aria-hidden="true"></span>
+                    <span
+                      className="absolute left-0 top-[0.7em] h-px w-2.5 bg-accent"
+                      aria-hidden="true"
+                    ></span>
                     {point}
                   </li>
                 ))}
@@ -48,4 +53,4 @@ function Volunteering() {
   )
 }
 
-export default Volunteering;
+export default Volunteering

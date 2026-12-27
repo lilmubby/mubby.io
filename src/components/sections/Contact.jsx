@@ -1,7 +1,7 @@
-import LeetCodeLogo from "../ui/LeetCodeLogo";
-import { email, resume, socials } from "../../data/links";
+import Icon from '../ui/Icon'
+import { email, resume, socials } from '../../data/links'
 
-const links = [...socials, { name: 'Résumé', icon: 'fa-solid fa-file-lines', link: resume }];
+const links = [...socials, { name: 'Résumé', icon: 'file', link: resume }]
 
 function Contact() {
   return (
@@ -33,10 +33,10 @@ function Contact() {
                 className="group mt-5 inline-flex max-w-full items-baseline gap-2.5 font-display text-xl font-medium tracking-tight transition-colors duration-200 hover:text-accent sm:text-2xl"
               >
                 <span className="link break-all">{email}</span>
-                <i
-                  className="fa-solid fa-arrow-right -rotate-45 text-[0.6em] text-accent transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
-                  aria-hidden="true"
-                ></i>
+                <Icon
+                  name="arrow-right"
+                  className="h-[0.6em] w-[0.6em] -rotate-45 text-accent transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
               </a>
             </div>
 
@@ -51,11 +51,7 @@ function Contact() {
                     title={item.name}
                     className="grid h-12 w-12 place-items-center rounded-full border border-line text-lg text-muted transition-colors duration-200 hover:border-ink hover:text-ink"
                   >
-                    {item.name === 'LeetCode' ? (
-                      <LeetCodeLogo />
-                    ) : (
-                      <i className={item.icon} aria-hidden="true"></i>
-                    )}
+                    <Icon name={item.icon} />
                   </a>
                 </li>
               ))}
@@ -67,4 +63,4 @@ function Contact() {
   )
 }
 
-export default Contact;
+export default Contact

@@ -6,7 +6,7 @@ export const navLinks = [
   { label: 'Education', href: '#education', color: '#4c9aff' },
   { label: 'Projects', href: '#projects', color: '#a78bfa' },
   { label: 'Contact', href: '#contact', color: '#f472b6' },
-];
+]
 
 // Sections without their own nav link light up the link they belong with.
-export const sectionAliases = { volunteering: 'work', practice: 'projects' };
+export const sectionAliases = { volunteering: 'work', practice: 'projects' }

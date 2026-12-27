@@ -1,4 +1,4 @@
-import { skillGroups as groups } from "../../data/skills";
+import { skillGroups as groups } from '../../data/skills'
 
 function Skills() {
   return (
@@ -22,7 +22,9 @@ function Skills() {
                     <span className="whitespace-nowrap">
                       {item}
                       {index < group.items.length - 1 && (
-                        <span className="pl-2.5 font-normal text-accent md:pl-3" aria-hidden="true">/</span>
+                        <span className="pl-2.5 font-normal text-accent md:pl-3" aria-hidden="true">
+                          /
+                        </span>
                       )}
                     </span>
                     {index < group.items.length - 1 && <span className="sr-only">,</span>}{' '}
@@ -37,4 +39,4 @@ function Skills() {
   )
 }
 
-export default Skills;
+export default Skills

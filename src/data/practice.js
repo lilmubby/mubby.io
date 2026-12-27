@@ -1,6 +1,6 @@
-import { socials } from "./links";
+import { socials } from './links'
 
-const leetcode = socials.find((social) => social.name === 'LeetCode');
+const leetcode = socials.find((social) => social.name === 'LeetCode')
 
 export const drills = [
   {
@@ -26,4 +26,4 @@ export const drills = [
     link: leetcode.link,
     cta: 'Profile',
   },
-].filter(Boolean);
+].filter(Boolean)
